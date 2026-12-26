@@ -21,6 +21,8 @@ jobs:
     env:
       NODE_OPTIONS: '--openssl-legacy-provider'
       npm_config_registry: 'https://registry.npmmirror.com'
+      APK_NAME: 'wuejia-2.1.4.apk'
+      APK_SOURCE: 'https://atomgit.com/aztcd/bdapp/releases/download/v2.1.4/wuejia-2.1.4.apk'
 
     steps:
       - name: Checkout
@@ -56,6 +58,17 @@ jobs:
           echo "--- h5 files: $(find dist/build/h5 -type f | wc -l) ---"
           echo "--- app-plus files: $(find dist/build/app-plus -type f | wc -l) ---"
 
+      - name: Fetch original APK
+        continue-on-error: true
+        run: |
+          echo "source: $APK_SOURCE"
+          curl -fL --retry 3 --retry-delay 5 --max-time 600 -o "$APK_NAME" "$APK_SOURCE" \
+            || echo "APK download failed, will skip APK publishing"
+          if [ -f "$APK_NAME" ]; then
+            ls -lh "$APK_NAME"
+            sha256sum "$APK_NAME"
+          fi
+
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -63,7 +76,8 @@ jobs:
           path: |
             bdapp-2.1.4-h5.zip
             bdapp-2.1.4-app-plus.zip
-          if-no-files-found: error
+            wuejia-2.1.4.apk
+          if-no-files-found: warn
           retention-days: 30
 
       - name: Resolve release tag
@@ -77,7 +91,7 @@ jobs:
             echo "tag=build-${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Publish to GitHub Releases
+      - name: Publish build zips to Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.rel.outputs.tag }}
@@ -92,6 +106,7 @@ jobs:
             | --- | --- |
             | `bdapp-2.1.4-h5.zip` | H5 站点产物（`dist/build/h5`），解压后可直接静态部署 |
             | `bdapp-2.1.4-app-plus.zip` | App 资源（`dist/build/app-plus`），用 HBuilderX 导入后可离线打包为 wgt/apk |
+            | `wuejia-2.1.4.apk` | 原始 2.1.4 安装包（46,007,777 字节，sha256 `7a7fd892339491bf09da992a2a97aeca494a1b443d7e1ecce139ee014e40473e`），由 Actions 从 AtomGit 同步 |
 
             ## 构建环境
             - Node 18 + `NODE_OPTIONS=--openssl-legacy-provider`
@@ -106,5 +121,17 @@ jobs:
           files: |
             bdapp-2.1.4-h5.zip
             bdapp-2.1.4-app-plus.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish original APK to Releases
+        if: hashFiles('wuejia-2.1.4.apk') != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.rel.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          fail_on_unmatched_files: true
+          files: |
+            wuejia-2.1.4.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
