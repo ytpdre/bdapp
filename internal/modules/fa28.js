@@ -1,0 +1,2 @@
+/* app-service.js module fa28 (verbatim) */
+module.exports = function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var i={name:"UpdateInfo",props:["data","currentUserId"],data:function(){return{}},methods:{toWebView:function(t,e){uni.navigateTo({url:"../webview/index?linkVal="+t+"&user_id=".concat(this.currentUserId,"&dynamicAccountId=").concat(e.userId,"&userFrom=").concat(e.appUserPublishFlag?"tb_app_user":"sys_account")})}}};e.default=i}

@@ -1,0 +1,2 @@
+/* app-service.js module b798 (verbatim) */
+module.exports = function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var i={props:["show","List"],data:function(){return{title:"\u9009\u62e9\u9700\u8981\u7f16\u8f91\u7684\u6210\u5458"}},methods:{changeShow:function(){this.$emit("manageFamilyMumber",!1)},toWebView:function(t){"/familyedit/0"==t?uni.navigateTo({url:"../webview/index?linkVal="+t}):uni.navigateTo({url:"../webview/index?linkVal=/familyedit/"+t})}}};e.default=i}

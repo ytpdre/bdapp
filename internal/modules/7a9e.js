@@ -1,0 +1,2 @@
+/* app-service.js module 7a9e (verbatim) */
+module.exports = function(t,e,n){"use strict";var i=n("47a9");Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var r=i(n("468d")),a={name:"u-navbar",mixins:[uni.$u.mpMixin,uni.$u.mixin,r.default],data:function(){return{}},methods:{leftClick:function(){this.$emit("leftClick"),this.autoBack&&uni.navigateBack()},rightClick:function(){this.$emit("rightClick")}}};e.default=a}

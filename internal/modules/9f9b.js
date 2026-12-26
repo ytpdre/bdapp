@@ -1,0 +1,2 @@
+/* app-service.js module 9f9b (verbatim) */
+module.exports = function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var i={props:{show:{type:Boolean,default:uni.$u.props.toolbar.show},cancelText:{type:String,default:uni.$u.props.toolbar.cancelText},confirmText:{type:String,default:uni.$u.props.toolbar.confirmText},cancelColor:{type:String,default:uni.$u.props.toolbar.cancelColor},confirmColor:{type:String,default:uni.$u.props.toolbar.confirmColor},title:{type:String,default:uni.$u.props.toolbar.title}}};e.default=i}

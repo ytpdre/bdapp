@@ -1,0 +1,2 @@
+/* app-service.js module eecb (verbatim) */
+module.exports = function(t,e,n){"use strict";var i=n("47a9");Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var r=i(n("d454")),a={getWaitTaskStatic:function(t){return r.default.get("/api/v1/workbench/getStatistics",t)},getPeojectList:function(t){return r.default.post("/api/v1/project/audit/myProject",t,{header:{"content-type":"application/json"}})},getBarList:function(t){return r.default.get("/api/v1/user/user/getBar",t)}};e.default=a}

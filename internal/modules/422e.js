@@ -1,0 +1,2 @@
+/* app-service.js module 422e (verbatim) */
+module.exports = function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var i={props:{name:{type:[String,Number,null],default:uni.$u.props.tabbarItem.name},icon:{icon:String,default:uni.$u.props.tabbarItem.icon},badge:{type:[String,Number,null],default:uni.$u.props.tabbarItem.badge},dot:{type:Boolean,default:uni.$u.props.tabbarItem.dot},text:{type:String,default:uni.$u.props.tabbarItem.text},badgeStyle:{type:[Object,String],default:uni.$u.props.tabbarItem.badgeStyle}}};e.default=i}

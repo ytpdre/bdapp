@@ -1,5 +1,9 @@
-# Object file
-*.o
+node_modules/
+dist/
+unpackage/
+.hbuilderx/
+*.log
+.DS_Store
 
-# Ada Library Information
-*.ali
+# npm
+package-lock.json

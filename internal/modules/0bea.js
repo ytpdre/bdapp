@@ -1,0 +1,2 @@
+/* app-service.js module 0bea (verbatim) */
+module.exports = function(t,e,n){"use strict";function i(){this.handlers=[]}Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0,i.prototype.use=function(t,e){return this.handlers.push({fulfilled:t,rejected:e}),this.handlers.length-1},i.prototype.eject=function(t){this.handlers[t]&&(this.handlers[t]=null)},i.prototype.forEach=function(t){this.handlers.forEach((function(e){null!==e&&t(e)}))};var r=i;e.default=r}

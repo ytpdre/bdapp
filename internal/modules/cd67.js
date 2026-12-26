@@ -1,0 +1,2 @@
+/* app-service.js module cd67 (verbatim) */
+module.exports = function(t,e,n){"use strict";n.r(e);var i=n("169e"),r=n("8347");for(var a in r)["default"].indexOf(a)<0&&function(t){n.d(e,t,(function(){return r[t]}))}(a);var o=n("828b"),s=n("e11e"),u=Object(o["a"])(r["default"],i["b"],i["c"],!1,null,"399d7358",null,!1,i["a"],void 0);"function"===typeof s["a"]&&Object(s["a"])(u),e["default"]=u.exports}

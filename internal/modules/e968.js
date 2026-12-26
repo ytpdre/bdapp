@@ -1,0 +1,2 @@
+/* app-service.js module e968 (verbatim) */
+module.exports = function(t,e,n){"use strict";var i=n("47a9");Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var r=i(n("951c")),a=i(n("8f59")),o=i(n("6359"));r.default.use(a.default);var s=n("f9d2"),u=s.keys().reduce((function(t,e){var n=e.replace(/^\.\/(.*)\.\w+$/,"$1"),i=s(e);return t[n]=i.default,t}),{}),c=new a.default.Store({modules:u,getters:o.default}),l=c;e.default=l}

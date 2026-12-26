@@ -1,0 +1,2 @@
+/* app-service.js module 0069 (verbatim) */
+module.exports = function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;n("1a2e");var i={props:{versionShow:Boolean,data:Object,btnZbIsShow:Boolean},data:function(){return{sidebarArr:[]}},onShow:function(){},methods:{remove:function(){this.$emit("dialogWithholdEvent",!1)},update:function(){this.$emit("dialogUpdateEvent",!1)}}};e.default=i}

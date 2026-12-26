@@ -1,0 +1,2 @@
+/* app-service.js module 8a2c (verbatim) */
+module.exports = function(t,e,n){"use strict";n.d(e,"b",(function(){return i})),n.d(e,"c",(function(){return r})),n.d(e,"a",(function(){}));var i=function(){var t=this,e=t.$createElement,n=t._self._c||e;return n("view",{staticClass:t._$s(0,"sc","iframeView"),attrs:{_i:0}},[n("web-view",{ref:"webView",staticClass:t._$s(1,"sc","webIframe"),attrs:{"webview-styles":t._$s(1,"a-webview-styles",t.webviewStyles),src:t._$s(1,"a-src",t.pathSrc),name:t._$s(1,"a-name",t.name),_i:1},on:{message:t.reciveMessage}})])},r=[]}

@@ -1,0 +1,2 @@
+/* app-service.js module 27d2 (verbatim) */
+module.exports = function(t,e,n){"use strict";var i;Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var r=function(t){var e=arguments.length>1&&void 0!==arguments[1]?arguments[1]:500,n=!(arguments.length>2&&void 0!==arguments[2])||arguments[2];n?i||(i=!0,"function"===typeof t&&t(),setTimeout((function(){i=!1}),e)):i||(i=!0,setTimeout((function(){i=!1,"function"===typeof t&&t()}),e))};e.default=r}

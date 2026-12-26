@@ -1,0 +1,2 @@
+/* app-service.js module cd43 (verbatim) */
+module.exports = function(t,e,n){"use strict";var i=n("47a9");Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var r=i(n("d454")),a={getDynamic:function(t){return r.default.post("/dynamic/findRecommendedDynamic",t)},getFindSearchLabel:function(t){return r.default.post("/dynamic/findSearchLabel",t)},saveFavorites:function(t){return r.default.get("/enjoy/saveFavorites/"+t.id)},delFavorites:function(t){return r.default.get("/enjoy/delFavorites/"+t.id)}};e.default=a}

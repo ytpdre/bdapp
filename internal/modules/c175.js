@@ -1,0 +1,2 @@
+/* app-service.js module c175 (verbatim) */
+module.exports = function(t,e,n){"use strict";n.d(e,"b",(function(){return i})),n.d(e,"c",(function(){return r})),n.d(e,"a",(function(){}));var i=function(){var t=this,e=t.$createElement,n=t._self._c||e;return t._$s(0,"i",t.inited)?n("view",{ref:"u-transition",staticClass:t._$s(0,"sc","u-transition"),class:t._$s(0,"c",t.classes),style:t._$s(0,"s",[t.mergeStyle]),attrs:{_i:0},on:{touchmove:t.noop,click:t.clickHandler}},[t._t("default",null,{_i:1})],2):t._e()},r=[]}

@@ -1,0 +1,2 @@
+/* app-service.js module dcab (verbatim) */
+module.exports = function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var i={state:{list:[{id:0,path:"/pages/home/index"},{id:1,path:"/pages/knowledgeCenter/index"},{id:2,path:"/pages/dance/index"},{id:3,path:"/pages/my/index"}],value:0},mutations:{changeValue:function(t,e){t.value=e}},actions:{change_value:function(t,e){var n=t.commit;n("changeValue",e)}}};e.default=i}

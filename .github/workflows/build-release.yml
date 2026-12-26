@@ -1,0 +1,110 @@
+name: build-and-release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: '发布使用的 tag（留空则用 build-<run_number>）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build uni-app (H5 + App) and publish release
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: '--openssl-legacy-provider'
+      npm_config_registry: 'https://registry.npmmirror.com'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          registry-url: 'https://registry.npmmirror.com'
+
+      - name: Install dependencies
+        run: |
+          npm config set registry https://registry.npmmirror.com
+          npm config set fetch-retries 5
+          npm config set fetch-retry-mintimeout 20000
+          npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Build H5
+        run: npm run build:h5
+
+      - name: Build App (app-plus)
+        run: npm run build:app-plus
+
+      - name: Package artifacts
+        run: |
+          set -e
+          cd dist/build
+          zip -qr "$GITHUB_WORKSPACE/bdapp-2.1.4-h5.zip" h5
+          zip -qr "$GITHUB_WORKSPACE/bdapp-2.1.4-app-plus.zip" app-plus
+          cd "$GITHUB_WORKSPACE"
+          ls -lh bdapp-2.1.4-*.zip
+          echo "--- h5 files: $(find dist/build/h5 -type f | wc -l) ---"
+          echo "--- app-plus files: $(find dist/build/app-plus -type f | wc -l) ---"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bdapp-2.1.4-build
+          path: |
+            bdapp-2.1.4-h5.zip
+            bdapp-2.1.4-app-plus.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Resolve release tag
+        id: rel
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          elif [ -n "${{ inputs.release_tag }}" ]; then
+            echo "tag=${{ inputs.release_tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=build-${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.rel.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: 舞e家 2.1.4 构建产物（H5 + App 资源）
+          fail_on_unmatched_files: true
+          body: |
+            由本仓库源码在 GitHub Actions 中自动构建的产物。
+
+            ## 包含
+            | 文件 | 内容 |
+            | --- | --- |
+            | `bdapp-2.1.4-h5.zip` | H5 站点产物（`dist/build/h5`），解压后可直接静态部署 |
+            | `bdapp-2.1.4-app-plus.zip` | App 资源（`dist/build/app-plus`），用 HBuilderX 导入后可离线打包为 wgt/apk |
+
+            ## 构建环境
+            - Node 18 + `NODE_OPTIONS=--openssl-legacy-provider`
+            - 依赖镜像：`https://registry.npmmirror.com`
+            - `npm install --legacy-peer-deps`
+            - `npm run build:h5` / `npm run build:app-plus`
+
+            ## 说明
+            - 源码来源：由 `wuejia 2.1.4` 官方包反编译还原的 uni-app 工程，还原方法见仓库 `README.md` 与 `docs/restore-notes.md`。
+            - 视图层为语义等价还原（模板由 render 反编译得到），业务逻辑层保持原包 webpack 模块原样。
+            - 微信小程序端未适配（uView 的 SCSS 在 mp 编译链下报错），本产物仅含 H5 与 App 资源。
+          files: |
+            bdapp-2.1.4-h5.zip
+            bdapp-2.1.4-app-plus.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

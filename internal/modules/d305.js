@@ -1,0 +1,2 @@
+/* app-service.js module d305 (verbatim) */
+module.exports = function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var i=null;var r=function(t){var e=arguments.length>1&&void 0!==arguments[1]?arguments[1]:500,n=arguments.length>2&&void 0!==arguments[2]&&arguments[2];if(null!==i&&clearTimeout(i),n){var r=!i;i=setTimeout((function(){i=null}),e),r&&"function"===typeof t&&t()}else i=setTimeout((function(){"function"===typeof t&&t()}),e)};e.default=r}

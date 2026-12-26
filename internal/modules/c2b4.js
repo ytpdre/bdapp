@@ -1,0 +1,2 @@
+/* app-service.js module c2b4 (verbatim) */
+module.exports = function(t,e,n){"use strict";n.d(e,"b",(function(){return i})),n.d(e,"c",(function(){return r})),n.d(e,"a",(function(){}));var i=function(){var t=this,e=t.$createElement,n=t._self._c||e;return n("text",{staticClass:t._$s(0,"sc","u-link"),style:t._$s(0,"s",[t.linkStyle,t.$u.addStyle(t.customStyle)]),attrs:{_i:0},on:{click:function(e){return e.stopPropagation(),t.openLink(e)}}},[t._v(t._$s(0,"t0-0",t._s(t.text)))])},r=[]}

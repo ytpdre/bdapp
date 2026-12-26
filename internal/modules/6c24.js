@@ -1,0 +1,2 @@
+/* app-service.js module 6c24 (verbatim) */
+module.exports = function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.system_config=void 0;e.system_config={apiBaseConfig:"https://wuejia.bda.edu.cn",apiBaseUrl:"https://wuejia.bda.edu.cn",baseWebViewUrl:"https://h5wuejia.bda.edu.cn/index.html",appId:"56d25696d589415baebcc01d57f3419d",Authorization:"Basic c3dvcmQ6c3dvcmRfc2VjcmV0",cVersion:"2.1.4",agreementUrl:"https://h5wuejia.bda.edu.cn/agreement.html",privacyUrl:"https://h5wuejia.bda.edu.cn/privacy.html"}}
