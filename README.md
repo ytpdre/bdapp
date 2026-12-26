@@ -1,4 +1,4 @@
-# uni-app
+# 舞e家（wuejia）2.1.4 — uni-app 可构建源码还原
 
 由官方 Android 安装包 **wuejia 2.1.4** 反编译产物还原出的 uni-app（Vue 2 + CLI 2.x）工程，可直接 `npm install && npm run build:h5` / `npm run build:app-plus` 构建，也可用 HBuilderX 打开后运行到手机。
 
