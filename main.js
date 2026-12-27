@@ -28,6 +28,15 @@ if (!uni.getStorageSync('baseWebViewUrl')) {
   uni.setStorageSync('baseWebViewUrl', __systemConfig.baseWebViewUrl)
 }
 
+// 未登录时业务接口会以 Promise reject 返回（如 {"code":102,"msg":"未登录"}），
+// H5 端补一层兜底，避免未捕获拒绝影响页面渲染
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('unhandledrejection', function (e) {
+    try { console.warn('[api] unhandled rejection', e && e.reason) } catch (err) {}
+    if (e && e.preventDefault) e.preventDefault()
+  })
+}
+
 App.mpType = 'app'
 
 const app = new Vue({
