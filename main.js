@@ -19,6 +19,15 @@ Vue.prototype._$s = function (index, type, value) {
   return value
 }
 
+// 预置接口域名等运行期配置，保证直接进入二级页面时请求也带完整域名
+const __systemConfig = __require('6c24').system_config || {}
+if (!uni.getStorageSync('apiConfigPath')) {
+  uni.setStorageSync('apiConfigPath', __systemConfig.apiBaseUrl)
+}
+if (!uni.getStorageSync('baseWebViewUrl')) {
+  uni.setStorageSync('baseWebViewUrl', __systemConfig.baseWebViewUrl)
+}
+
 App.mpType = 'app'
 
 const app = new Vue({
