@@ -46,6 +46,10 @@ jobs:
           if grep -rq '"/static/' dist/build/h5/static/js; then
             echo "unpatched /static/ reference found"; exit 1
           fi
+          grep -q 'rel="preload"' dist/build/h5/index.html
+          test -f dist/build/h5/sw.js
+          grep -q "serviceWorker" dist/build/h5/index.html
+          echo "verify acceleration: preload+skeleton+sw ok"
           echo "files: $(find dist/build/h5 -type f | wc -l)"
 
       - uses: actions/configure-pages@v5
