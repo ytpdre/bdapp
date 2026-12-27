@@ -75,8 +75,10 @@
   "h5": {
     "title": "舞e家",
     "router": {
-      "mode": "hash"
-    }
+      "mode": "hash",
+      "base": "/bdapp/"
+    },
+    "publicPath": "/bdapp/"
   },
   "vueVersion": "2"
 }

@@ -1,9 +1,6 @@
 node_modules/
 dist/
 unpackage/
-.hbuilderx/
-*.log
 .DS_Store
-
-# npm
-package-lock.json
+*.log
+.hbuilderx/

@@ -1,0 +1,65 @@
+name: Deploy H5 to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+        run: npm install --no-audit --no-fund --legacy-peer-deps
+
+      - name: Build H5
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+        run: npm run build:h5
+
+      - name: Patch H5 base path for /bdapp/
+        run: python3 scripts/patch_h5_pages.py --dir dist/build/h5 --base /bdapp/
+
+      - name: Verify build output
+        run: |
+          set -e
+          test -f dist/build/h5/index.html
+          test -f dist/build/h5/.nojekyll
+          grep -q '/bdapp/static/js/' dist/build/h5/index.html
+          if grep -rq '"/static/' dist/build/h5/static/js; then
+            echo "unpatched /static/ reference found"; exit 1
+          fi
+          echo "files: $(find dist/build/h5 -type f | wc -l)"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/build/h5
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

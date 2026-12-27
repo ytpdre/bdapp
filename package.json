@@ -9,7 +9,8 @@
     "dev:app-plus": "cross-env UNI_INPUT_DIR=./ NODE_ENV=development UNI_PLATFORM=app-plus vue-cli-service uni-build --watch",
     "build:app-plus": "cross-env UNI_INPUT_DIR=./ NODE_ENV=production UNI_PLATFORM=app-plus vue-cli-service uni-build",
     "dev:mp-weixin": "cross-env UNI_INPUT_DIR=./ NODE_ENV=development UNI_PLATFORM=mp-weixin vue-cli-service uni-build --watch",
-    "build:mp-weixin": "cross-env UNI_INPUT_DIR=./ NODE_ENV=production UNI_PLATFORM=mp-weixin vue-cli-service uni-build"
+    "build:mp-weixin": "cross-env UNI_INPUT_DIR=./ NODE_ENV=production UNI_PLATFORM=mp-weixin vue-cli-service uni-build",
+    "build:h5:pages": "cross-env UNI_INPUT_DIR=./ NODE_ENV=production UNI_PLATFORM=h5 PUBLIC_PATH=/bdapp/ vue-cli-service uni-build"
   },
   "dependencies": {
     "@dcloudio/uni-app": "2.0.2-5030920261208001",
